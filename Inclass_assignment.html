@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ramadan Grocery List</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <div class="container mt-5">
+      <h2 class="mb-4 text-center">Ramadan Grocery List</h2>
+
+      <!-- ✅ Bootstrap Input Group -->
+      <div class="input-group mb-3">
+        <input
+          type="text"
+          id="itemInput"
+          class="form-control"
+          placeholder="Enter grocery item"
+        />
+        <button class="btn btn-success" onclick="addItem()">Add Item</button>
+      </div>
+
+      <!-- ✅ Empty List Group -->
+      <ul id="list" class="list-group"></ul>
+    </div>
+
+    <script>
+      function addItem() {
+        // 1️⃣ Input ki value lo
+        var input = document.getElementById("itemInput");
+        var value = input.value;
+
+        if (value === "") {
+          return; // agar empty ho to kuch na karo
+        }
+
+        // 2️⃣ New <li> create karo
+        var li = document.createElement("li");
+
+        // 3️⃣ Bootstrap class lagao
+        li.className = "list-group-item";
+
+        // 4️⃣ Text set karo
+        li.textContent = value;
+
+        // 5️⃣ UL ko pakro
+        var list = document.getElementById("list");
+
+        // 6️⃣ LI ko UL ke andar add karo
+        list.appendChild(li);
+
+        // 7️⃣ Input clear karo
+        input.value = "";
+      }
+    </script>
+  </body>
+</html>
